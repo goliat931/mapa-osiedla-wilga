@@ -53,8 +53,9 @@ def dump(layer, name, props, expr=None, prec=6):
 
 L = lambda n: prj.mapLayersByName(n)[0]
 
+ROUTE_REF = {'Trakt Słoneczny': '1305W', '801': 'DW 801'}   # numery dróg (wykaz powiatowy XXIX/184/2026 i DW 801)
 dump(L('drogi'), 'drogi', lambda f: {
-    'n': f['nazwa'], 'k': f['kategoria'], 'u': opis(tag(f['other_tags'], 'weryfikacja'))})
+    'n': f['nazwa'], 'k': f['kategoria'], 'u': opis(tag(f['other_tags'], 'weryfikacja')), **({'r': ROUTE_REF[f['nazwa']]} if f['nazwa'] in ROUTE_REF else {})})
 dump(L('hydranty_reczne'), 'hydranty', lambda f: {'t': f['typ'], 'u': f['uwagi'], 's': f['stan'] or None})
 dump(L('stromizny'), 'stromizny', lambda f: {
     'n': f['ulica'], 's': f['spadek_proc'], 'k': f['klasa'], 'a': f['azymut_pod_gore'],
@@ -144,6 +145,8 @@ nr_klucz = lambda n: (int(re.match(r'\d+', n).group()), n)
 gdzie = next(i for i, w in enumerate(indeks) if w['u'] > 'Skurcza' and w['u'][0] == 'S')  # indeks jest w polskiej kolejności
 indeks.insert(gdzie, {'u': 'Skurcza (adres bez ulicy)', 'w': [{'k': [k], 'nr': ', '.join(sorted(n, key=nr_klucz))} for k, n in sorted(skurcza.items())]})
 gdzie = next(i for i, w in enumerate(indeks) if w['u'] > 'Cyganówka')
+for x in indeks:   # nazwa drogi z numerem w nawiasie; strona szuka wpisu bez nawiasu
+    if x['u'] == 'Trakt Słoneczny': x['u'] = 'Trakt Słoneczny (droga powiatowa 1305W)'
 indeks.insert(gdzie, {'u': 'Cyganówka (adres bez ulicy)', 'w': [{'k': ['G1'], 'nr': '70, 183 (ok. 200 m na północ od G1, dojazd od Garwolinki)'}]})
 for u, kom in sorted(zabieniec.items()):
     gdzie = next((i for i, w in enumerate(indeks) if w['u'] > u), len(indeks))  # „Ż” i tak trafia na koniec

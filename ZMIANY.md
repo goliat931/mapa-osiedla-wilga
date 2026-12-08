@@ -104,3 +104,4 @@ Każda poprawka danych na mapie ma tu wiersz: skąd się wzięła (numer uwagi z
 | 2026-11-08 | Uwaga nr 120 | Maksa Rozbójnika 28 na dz. 231 (tabliczka). |
 | 2026-11-08 | Uwaga nr 121 | Samanty 43 na dz. 193. |
 | 2026-11-08 | Uwaga nr 122 | Hydrant przy Wiewiórek potwierdzony (zmiana w commicie 5ae0a12). |
+| 2026-12-08 | Wykaz dróg powiatowych (uchwała XXIX/184/2026) | Numery dróg: Trakt Słoneczny to 1305W, droga 801 opisana jako „DW 801 (ul. Puławska)”. Poprawione odległości do drogi (były zaniżone ok. 7 razy). |

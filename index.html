@@ -370,6 +370,8 @@ const POI = { gastronomia: ['#e07b00', '🍴', 'restauracja / bar'], osrodek: ['
   kaplica: ['#6a1b9a', '✝', 'kaplica'], pomnik: ['#546e7a', '▮', 'pomnik / miejsce pamięci'], swietlica: ['#ad1457', '⌂', 'świetlica'],
   klub_sportowy: ['#2e7d32', '⚽', 'klub sportowy'], wieza_bts: ['#37474f', '📶', 'wieża BTS'], szlaban: ['#c62828', '⛔', 'szlaban'], inne: ['#222', '•', 'inne'] };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// nazwa drogi z numerem; wojewódzką wszyscy znają po numerze, więc numer idzie pierwszy
+const nazwaDrogi = (p, brak) => p.n === '801' ? 'DW 801 (ul. Puławska)' : (p.n || brak) + (p.r ? ` (${p.r})` : '');
 const get = n => fetch('data/' + n + '.geojson').then(r => r.json());
 
 fetch('data/stan.json').then(r => r.json()).then(s => { const [r, m, d] = s.stan_na.split('-'); document.getElementById('stan').textContent = `stan ${d}.${m}.${r}`; document.getElementById('stan-info').textContent = ` (stan danych: ${d}.${m}.${r})`; }).catch(() => {}); // krótko, mieści się obok nazwy na telefonie
@@ -524,7 +526,7 @@ Promise.all(['woda_obszary', 'woda_cieki', 'budynki', 'drogi', 'adresy', 'hydran
     style: f => ({ color: KOLOR[f.properties.k] || '#eab308', weight: f.properties.k === 'zielony' ? 6 : 4, dashArray: f.properties.k === 'czerwony' ? '8 6' : null, lineCap: 'round' }),
     onEachFeature: (f, l) => {
       const p = f.properties, opis = OPIS_DROGI[p.k] || '';
-      l.bindPopup(`<b>${esc(p.n || 'droga bez nazwy')}</b><br>${opis}${p.u ? '<br><small>' + esc(p.u) + '</small>' : ''}`);
+      l.bindPopup(`<b>${esc(nazwaDrogi(p, 'droga bez nazwy'))}</b><br>${opis}${p.u ? '<br><small>' + esc(p.u) + '</small>' : ''}`);
     } })]));
 
   // nazwy ulic: ramka wzdłuż ulicy, z dala od skrzyżowań i od innych ramek, zawsze na fragmencie widocznym na ekranie.
@@ -708,7 +710,7 @@ Promise.all(['woda_obszary', 'woda_cieki', 'budynki', 'drogi', 'adresy', 'hydran
     return { meters: Math.round(best[0]), cell: wKomorce(L.latLng(lat, lng)), lat, lng };
   };
   // wspólne wiersze karty i dymku: najbliższa droga (to nie musi być dojazd) i najbliższy sprawdzony hydrant z przyciskiem „pokaż”
-  const wierszDrogi = (d, klasa) => d ? `<div class="${klasa}"><i style="border-color:${KOLOR[d.k] || '#eab308'}"></i><span>Najbliższa droga: ${esc(d.n || 'bez nazwy')}, ${OPIS_DROGI[d.k] || ''}${d.m > 25 ? ` (ok. ${d.m} m)` : ''}</span></div>` : '';
+  const wierszDrogi = (d, klasa) => d ? `<div class="${klasa}"><i style="border-color:${KOLOR[d.k] || '#eab308'}"></i><span>Najbliższa droga: ${esc(nazwaDrogi(d, 'bez nazwy'))}, ${OPIS_DROGI[d.k] || ''}${d.m > 25 ? ` (ok. ${d.m} m)` : ''}</span></div>` : '';
   const wierszWody = (ll, h, klasa) => h ? `<div class="${klasa}"><b>WODA</b><span>Najbliższy sprawdzony hydrant: ok. ${h.meters} m${h.cell ? ` (${esc(h.cell)})` : ''}</span>`
     + `<button type="button" class="pokaz-hydrant" data-lat="${ll.lat}" data-lng="${ll.lng}" data-hlat="${h.lat}" data-hlng="${h.lng}">pokaż</button></div>` : '';
   // tekst dla dyspozytora: wklejany do SMS-a lub komunikatora, z linkiem otwierającym mapę z punktem
@@ -787,18 +789,20 @@ Promise.all(['woda_obszary', 'woda_cieki', 'budynki', 'drogi', 'adresy', 'hydran
       for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, yi] = ring[i], [xj, yj] = ring[j];
         if ((yi > ll.lat) !== (yj > ll.lat) && ll.lng < (xj - xi) * (ll.lat - yi) / (yj - yi) + xi) w = !w; }
       if (w) return f.properties.c; } return null; };
+  // piksele z powiększenia 18 na metry w miejscu p (skala Mercatora zależy od szerokości geograficznej)
+  const metry = (px, p) => Math.round(px * map.distance(map.unproject(p, 18), map.unproject(p.add([1, 0]), 18)));
   const najblizsza = ll => { const p = map.project(ll, 18); let best = [Infinity, null];
     drogi.features.forEach(f => { if (!f.properties.n) return;
       const lines = f.geometry.type === 'MultiLineString' ? f.geometry.coordinates : [f.geometry.coordinates];
       lines.forEach(c => { for (let i = 1; i < c.length; i++) {
         const d = L.LineUtil.pointToSegmentDistance(p, map.project([c[i - 1][1], c[i - 1][0]], 18), map.project([c[i][1], c[i][0]], 18));
         if (d < best[0]) best = [d, f.properties.n]; } }); });
-    return best[1] ? [best[1], Math.round(best[0] * map.distance(map.unproject([0, 0], 18), map.unproject([1, 0], 18)))] : null; };
+    return best[1] ? [best[1], metry(best[0], p)] : null; };
   const najblizszaDroga = ll => { const p = map.project(ll, 18); let best = [Infinity, null];
     drogi.features.forEach(f => linie(f).forEach(c => { for (let i = 1; i < c.length; i++) {
       const d = L.LineUtil.pointToSegmentDistance(p, map.project([c[i - 1][1], c[i - 1][0]], 18), map.project([c[i][1], c[i][0]], 18));
       if (d < best[0]) best = [d, f.properties]; } }));
-    return best[1] && { ...best[1], m: Math.round(best[0] * map.distance(map.unproject([0, 0], 18), map.unproject([1, 0], 18))) }; };
+    return best[1] && { ...best[1], m: metry(best[0], p) }; };
   let zglosMarker;
   const wyslijUwage = d => fetch(UWAGI_URL, { method: 'POST', body: JSON.stringify(d) }).then(r => r.json())
     .then(r => { if (!r.ok) throw new Error(r.blad || 'Nie udało się zapisać uwagi.'); return r; });
