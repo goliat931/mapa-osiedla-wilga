@@ -105,3 +105,4 @@ Każda poprawka danych na mapie ma tu wiersz: skąd się wzięła (numer uwagi z
 | 2026-11-08 | Uwaga nr 121 | Samanty 43 na dz. 193. |
 | 2026-11-08 | Uwaga nr 122 | Hydrant przy Wiewiórek potwierdzony (zmiana w commicie 5ae0a12). |
 | 2026-12-08 | Wykaz dróg powiatowych (uchwała XXIX/184/2026) | Numery dróg: Trakt Słoneczny to 1305W, droga 801 opisana jako „DW 801 (ul. Puławska)”. Poprawione odległości do drogi (były zaniżone ok. 7 razy). |
+| 2026-12-08 | Uwaga nr 123 | Droga bez nazwy na północ od Spacerowej (G3), od skrzyżowania ok. 250 m na północny wschód: na czerwono, ścieżka piesza. |
