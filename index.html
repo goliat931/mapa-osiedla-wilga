@@ -175,6 +175,7 @@
   #info header { display:flex; justify-content:space-between; align-items:center; padding:10px 12px 0; }
   #info header h2 { font-size:16px; margin:0; }
   #info .tresc { padding:4px 12px 12px; font-size:14px; line-height:1.5; }
+  #info .kawa img { display:block; margin-top:6px; max-width:100%; height:auto; }
   /* Leaflet w barwach motywu */
   .leaflet-container { font-family:var(--font); }
   .leaflet-bar a, .leaflet-control-layers { background:var(--surface); color:var(--text); border-color:var(--border); }
@@ -259,6 +260,8 @@
     <p>Do nawigacji: <a href="wilga-osmand.gpx" download>plik GPX</a> (drogi w kolorach przejezdności, hydranty, miejsca do zawracania) do otwarcia w OsmAnd; widać go też w Android Auto.</p>
     <p>Mapę obracasz dwoma palcami (na komputerze: Shift + kółko myszy). Przycisk ze strzałką ustawia północ z powrotem u góry.</p>
     <p>Przycisk z celownikiem pokazuje Twoje położenie niebieską kropką. Położenie zostaje w Twoim urządzeniu; nigdzie go nie wysyłamy, chyba że sam wskażesz je w zgłoszeniu uwagi.</p>
+    <p class="kawa">Mapę robię po godzinach i jest bezpłatna. Jeśli się przydała, możesz postawić mi kawę:<br>
+      <a href="https://buycoffee.to/goliat" target="_blank" rel="noopener"><img src="https://buycoffee.to/static/img/share/share-button-primary--pl.png" width="234" height="61" loading="lazy" alt="Postaw kawę dla Goliat na buycoffee.to"></a></p>
   </div></div>
 <div id="zglos-pasek" class="panel" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#c62828" stroke="#fff" stroke-width="1.5" d="M12 22s7-7.1 7-12.2A7 7 0 0 0 5 9.800c0 5.100 7 12.200 7 12.200z"/><circle cx="12" cy="9.800" r="2.600" fill="#fff"/></svg><span>Przesuń mapę tak, żeby czerwona pinezka wskazała miejsce, którego dotyczy uwaga</span><button id="zglos-ok" type="button">Zgłoś tutaj</button><button id="zglos-tu" type="button">Moje położenie</button><button id="zglos-anuluj" type="button">Anuluj</button></div>
 <div id="zglos-okno" role="dialog" aria-modal="true" aria-labelledby="zglos-okno-tytul" hidden><header><h2 id="zglos-okno-tytul" tabindex="-1">Zgłoś uwagę</h2><button id="zglos-okno-x" type="button" aria-label="Zamknij formularz">×</button></header><div class="tresc"></div></div>
