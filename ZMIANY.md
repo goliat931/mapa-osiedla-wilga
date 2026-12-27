@@ -108,3 +108,4 @@ Każda poprawka danych na mapie ma tu wiersz: skąd się wzięła (numer uwagi z
 | 2026-12-08 | Uwaga nr 123 | Droga bez nazwy na północ od Spacerowej (G3), od skrzyżowania ok. 250 m na północny wschód: na czerwono, ścieżka piesza. |
 | 2026-12-27 | Uwaga nr 27 (uzupełnienie Dawida) | Zakręt Chrobotka / Drozdów (C5): nowy znak „!” i wiersz w legendzie, bo skręci tam tylko samochód osobowy. Koniec Chrobotki z czerwonego na żółty; wóz strażacki wjeżdża do Chrobotki od Macierzanki, do Drozdów od Borowików (w opisach dróg). |
 | 2026-12-27 | Dawid Karczewski (mieszkaniec) | Hobbitów (C4) zostaje czerwona, dopisane: wjedzie tylko mały samochód, wóz strażacki się nie zmieści. |
+| 2026-12-27 | Uwaga nr 124 | Spokojna od Lipowej do Wakacyjnej na zielono (przejezdna dla ciężkiego wozu); dalej na południe bez zmian, żółta. |

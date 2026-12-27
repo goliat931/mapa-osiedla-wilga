@@ -283,17 +283,17 @@
 <trk><name>Spokojna</name><desc>lekki wóz / do sprawdzenia</desc><extensions><osmand:color>#f5c400</osmand:color><osmand:width>bold</osmand:width></extensions>
 <trkseg><trkpt lat="51.845363" lon="21.435839"/><trkpt lat="51.843849" lon="21.435896"/></trkseg>
 </trk>
-<trk><name>Spokojna</name><desc>lekki wóz / do sprawdzenia</desc><extensions><osmand:color>#f5c400</osmand:color><osmand:width>bold</osmand:width></extensions>
+<trk><name>Spokojna</name><desc>przejezdna dla ciężkiego wozu</desc><extensions><osmand:color>#1e9e4a</osmand:color><osmand:width>bold</osmand:width></extensions>
 <trkseg><trkpt lat="51.843849" lon="21.435896"/><trkpt lat="51.842594" lon="21.435947"/><trkpt lat="51.841583" lon="21.435962"/></trkseg>
 </trk>
-<trk><name>Spokojna</name><desc>lekki wóz / do sprawdzenia</desc><extensions><osmand:color>#f5c400</osmand:color><osmand:width>bold</osmand:width></extensions>
+<trk><name>Spokojna</name><desc>przejezdna dla ciężkiego wozu</desc><extensions><osmand:color>#1e9e4a</osmand:color><osmand:width>bold</osmand:width></extensions>
 <trkseg><trkpt lat="51.841583" lon="21.435962"/><trkpt lat="51.840442" lon="21.435980"/></trkseg>
 </trk>
-<trk><name>Spokojna</name><desc>lekki wóz / do sprawdzenia</desc><extensions><osmand:color>#f5c400</osmand:color><osmand:width>bold</osmand:width></extensions>
-<trkseg><trkpt lat="51.840442" lon="21.435980"/><trkpt lat="51.836376" lon="21.436126"/><trkpt lat="51.836182" lon="21.436137"/></trkseg>
+<trk><name>Spokojna</name><desc>przejezdna dla ciężkiego wozu</desc><extensions><osmand:color>#1e9e4a</osmand:color><osmand:width>bold</osmand:width></extensions>
+<trkseg><trkpt lat="51.840442" lon="21.435980"/><trkpt lat="51.836376" lon="21.436126"/></trkseg>
 </trk>
 <trk><name>Spokojna</name><desc>lekki wóz / do sprawdzenia</desc><extensions><osmand:color>#f5c400</osmand:color><osmand:width>bold</osmand:width></extensions>
-<trkseg><trkpt lat="51.836182" lon="21.436137"/><trkpt lat="51.834816" lon="21.436214"/></trkseg>
+<trkseg><trkpt lat="51.836376" lon="21.436126"/><trkpt lat="51.836182" lon="21.436137"/><trkpt lat="51.834816" lon="21.436214"/></trkseg>
 </trk>
 <trk><name>Spokojna</name><desc>lekki wóz / do sprawdzenia</desc><extensions><osmand:color>#f5c400</osmand:color><osmand:width>bold</osmand:width></extensions>
 <trkseg><trkpt lat="51.834816" lon="21.436214"/><trkpt lat="51.834027" lon="21.436258"/><trkpt lat="51.831799" lon="21.436320"/></trkseg>
