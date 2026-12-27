@@ -106,3 +106,5 @@ Każda poprawka danych na mapie ma tu wiersz: skąd się wzięła (numer uwagi z
 | 2026-11-08 | Uwaga nr 122 | Hydrant przy Wiewiórek potwierdzony (zmiana w commicie 5ae0a12). |
 | 2026-12-08 | Wykaz dróg powiatowych (uchwała XXIX/184/2026) | Numery dróg: Trakt Słoneczny to 1305W, droga 801 opisana jako „DW 801 (ul. Puławska)”. Poprawione odległości do drogi (były zaniżone ok. 7 razy). |
 | 2026-12-08 | Uwaga nr 123 | Droga bez nazwy na północ od Spacerowej (G3), od skrzyżowania ok. 250 m na północny wschód: na czerwono, ścieżka piesza. |
+| 2026-12-27 | Uwaga nr 27 (uzupełnienie Dawida) | Zakręt Chrobotka / Drozdów (C5): nowy znak „!” i wiersz w legendzie, bo skręci tam tylko samochód osobowy. Koniec Chrobotki z czerwonego na żółty; wóz strażacki wjeżdża do Chrobotki od Macierzanki, do Drozdów od Borowików (w opisach dróg). |
+| 2026-12-27 | Dawid Karczewski (mieszkaniec) | Hobbitów (C4) zostaje czerwona, dopisane: wjedzie tylko mały samochód, wóz strażacki się nie zmieści. |

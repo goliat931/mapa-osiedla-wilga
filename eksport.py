@@ -60,7 +60,8 @@ dump(L('hydranty_reczne'), 'hydranty', lambda f: {'t': f['typ'], 'u': f['uwagi']
 dump(L('stromizny'), 'stromizny', lambda f: {
     'n': f['ulica'], 's': f['spadek_proc'], 'k': f['klasa'], 'a': f['azymut_pod_gore'],
     'l': f['dlugosc_m'], 'c': f['komorka']})
-dump(L('miejsca_charakterystyczne'), 'miejsca', lambda f: {'n': f['nazwa'], 't': f['typ']})
+dump(L('miejsca_charakterystyczne'), 'miejsca', lambda f: {
+    'n': f['nazwa'], 't': f['typ'], **({'u': f['opis']} if f['typ'] == 'zwezenie' else {})})
 dump(L('miejsca_zawracania'), 'zawracanie', lambda f: {})
 dump(L('woda_obszary'), 'woda_obszary', lambda f: {'n': f['nazwa']}, prec=5)
 dump(L('woda_cieki'), 'woda_cieki', lambda f: {'n': f['nazwa'], 't': f['typ']}, prec=5)

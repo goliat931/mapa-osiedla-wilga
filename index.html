@@ -286,6 +286,7 @@
   <h2>Dojazd i orientacja</h2>
   <div class="lw"><span class="zn"><b class="zaw-ikona"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3M4.5 12a7.5 7.5 0 0 1 12.8-5.3" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M18.6 2.8v4.9h-4.9M5.4 21.2v-4.9h4.9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></b></span>miejsce do zawracania</div>
   <div class="lw"><span class="zn"><b class="poi" style="background:#c62828">⛔</b></span>szlaban</div>
+  <div class="lw"><span class="zn"><b class="poi" style="background:#c62828">!</b></span>ostry zakręt lub zwężenie: wóz strażacki nie przejedzie</div>
   <div class="lw"><span class="zn"><b class="poi" style="background:#00796b">⌂</b></span>ośrodek, sklep, kaplica i inne miejsca (kliknij, żeby zobaczyć nazwę)</div>
   <div class="lw"><i style="border-color:#333;border-top-width:1px;border-top-style:dashed"></i>komórka siatki, np. C4 (jak w atlasie A3)</div>
   <div class="lw"><i style="border-color:#c62828;border-top-width:2px;border-top-style:dotted"></i>granica sąsiedniego obrębu</div>
@@ -368,7 +369,7 @@ const KOLOR = { 'zielony': '#16a34a', 'żółty': '#eab308', 'czerwony': '#dc262
 const OPIS_DROGI = { 'zielony': 'przejezdna dla ciężkiego wozu OSP', 'żółty': 'przejazd dla lekkiego wozu', 'czerwony': 'nieprzejezdna, dojście pieszo' };
 const POI = { gastronomia: ['#e07b00', '🍴', 'restauracja / bar'], osrodek: ['#00796b', '⌂', 'ośrodek'], sklep: ['#6d4c41', '🛒', 'sklep'],
   kaplica: ['#6a1b9a', '✝', 'kaplica'], pomnik: ['#546e7a', '▮', 'pomnik / miejsce pamięci'], swietlica: ['#ad1457', '⌂', 'świetlica'],
-  klub_sportowy: ['#2e7d32', '⚽', 'klub sportowy'], wieza_bts: ['#37474f', '📶', 'wieża BTS'], szlaban: ['#c62828', '⛔', 'szlaban'], inne: ['#222', '•', 'inne'] };
+  klub_sportowy: ['#2e7d32', '⚽', 'klub sportowy'], wieza_bts: ['#37474f', '📶', 'wieża BTS'], szlaban: ['#c62828', '⛔', 'szlaban'], zwezenie: ['#c62828', '<b>!</b>', 'wóz strażacki nie przejedzie'], inne: ['#222', '•', 'inne'] };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // nazwa drogi z numerem; wojewódzką wszyscy znają po numerze, więc numer idzie pierwszy
 const nazwaDrogi = (p, brak) => p.n === '801' ? 'DW 801 (ul. Puławska)' : (p.n || brak) + (p.r ? ` (${p.r})` : '');
@@ -658,7 +659,7 @@ Promise.all(['woda_obszary', 'woda_cieki', 'budynki', 'drogi', 'adresy', 'hydran
   const mieL = L.geoJSON(mie, { pointToLayer: (f, ll) => { const [k, z] = POI[f.properties.t] || POI.inne;
       return L.marker(ll, { title: f.properties.n, icon: L.divIcon({ className: '', html: `<div class="poi" style="background:${k}" aria-hidden="true">${z}</div>`, iconSize: [22, 22], iconAnchor: [11, 11] }) }); },
     onEachFeature: (f, l) => { const o = (POI[f.properties.t] || POI.inne)[2]; miejsca.push({ n: f.properties.n, o, l });
-      l.bindPopup(`<b>${esc(f.properties.n)}</b><br>${o}`); } });
+      l.bindPopup(`<b>${esc(f.properties.n)}</b><br>${o}${f.properties.u ? '<br><small>' + esc(f.properties.u) + '</small>' : ''}`); } });
   dodaj('Miejsca charakterystyczne', mieL);
   // miejsce zawracania: niebieska plakietka z dwiema strzałkami w kółko
   const ZAWROC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3M4.5 12a7.5 7.5 0 0 1 12.8-5.3" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M18.6 2.8v4.9h-4.9M5.4 21.2v-4.9h4.9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
