@@ -2,7 +2,122 @@
  "rejon": "Rejon 1",
  "opis": "Osiedle Wilga (Wilga OTW)",
  "info": "Pojemniki i worki wystaw do godz. 7:00 przed posesją. PSZOK, czyli Punkt Selektywnej Zbiórki Odpadów Komunalnych: Celejów 117 (dz. 1106, przy oczyszczalni ścieków), 8:00–15:00; przyjmuje m.in. gabaryty, odpady remontowe, elektrośmieci, opony, baterie, chemikalia, tekstylia. Reklamacje: PreZero Otwock, tel. 22 710 10 80, otwock@prezero.com; Urząd Gminy Wilga, tel. 25 629 93 39.",
- "wygenerowano": "2026-10-24",
+ "pszok": {
+  "adres": "Celejów 117 (przy oczyszczalni ścieków)",
+  "godziny": "8:00–15:00",
+  "telefon": "25 629 93 39",
+  "przyjmuje": [
+   [
+    "📰",
+    "Papier i tektura"
+   ],
+   [
+    "🥫",
+    "Metal i tworzywa sztuczne"
+   ],
+   [
+    "🍾",
+    "Szkło"
+   ],
+   [
+    "🧃",
+    "Opakowania wielomateriałowe"
+   ],
+   [
+    "🔌",
+    "Zużyty sprzęt elektryczny i elektroniczny"
+   ],
+   [
+    "💊",
+    "Przeterminowane leki i chemikalia"
+   ],
+   [
+    "🎨",
+    "Opakowania po farbach i lakierach"
+   ],
+   [
+    "🔋",
+    "Zużyte baterie i akumulatory"
+   ],
+   [
+    "🧱",
+    "Odpady budowlane (najwyżej 2 m³ na rok)"
+   ],
+   [
+    "🛞",
+    "Zużyte opony (najwyżej 4 sztuki na rok)"
+   ],
+   [
+    "🍂",
+    "Bioodpady"
+   ],
+   [
+    "🛋️",
+    "Meble i inne odpady wielkogabarytowe"
+   ],
+   [
+    "👕",
+    "Tekstylia (odzież, obuwie, pościel)"
+   ]
+  ],
+  "nie_przyjmuje": [
+   [
+    "🗑️",
+    "Odpady nieposegregowane",
+    ""
+   ],
+   [
+    "🏚️",
+    "Materiały z azbestem i papa",
+    "Oddaj firmie, która zajmuje się odbiorem i utylizacją takich odpadów."
+   ],
+   [
+    "🚗",
+    "Części samochodowe",
+    "Oddaj do stacji demontażu pojazdów albo innego uprawnionego punktu."
+   ],
+   [
+    "💧",
+    "Odpady w nieszczelnych opakowaniach",
+    ""
+   ],
+   [
+    "🏢",
+    "Odpady z działalności gospodarczej",
+    "Przedsiębiorca sam organizuje odbiór i ma dokumenty przekazania."
+   ],
+   [
+    "🧪",
+    "Opakowania po nawozach i środkach ochrony roślin",
+    "Sklepy, które je sprzedają, często muszą przyjąć puste opakowania."
+   ]
+  ],
+  "zasady": [
+   [
+    "♻️",
+    "Odpady muszą być posegregowane."
+   ],
+   [
+    "🛍️",
+    "Drobne odpady przywieź w workach, łatwiej je rozładować."
+   ],
+   [
+    "🚚",
+    "Transport zapewniasz sam i sam rozładowujesz odpady do właściwych kontenerów."
+   ]
+  ]
+ },
+ "zrodla": [
+  [
+   "Harmonogramy odbiorów na 2027 r. (strona gminy)",
+   "https://gminawilga.pl/aktualnosci/harmonogramy-odbiorow-na-2027-r.html"
+  ],
+  [
+   "Wszystkie harmonogramy PreZero",
+   "https://prezero.com/pl/uslugi/mieszkancy/harmonogramy"
+  ]
+ ],
+ "wygenerowano": "2026-12-30",
  "frakcje": {
   "zmieszane": {
    "nazwa": "Zmieszane",
@@ -194,121 +309,162 @@
   ],
   "2026-12-08": [
    "tekstylia"
-  ]
- },
- "pszok": {
-  "adres": "Celejów 117 (przy oczyszczalni ścieków)",
-  "godziny": "8:00–15:00",
-  "telefon": "25 629 93 39",
-  "przyjmuje": [
-   [
-    "📰",
-    "Papier i tektura"
-   ],
-   [
-    "🥫",
-    "Metal i tworzywa sztuczne"
-   ],
-   [
-    "🍾",
-    "Szkło"
-   ],
-   [
-    "🧃",
-    "Opakowania wielomateriałowe"
-   ],
-   [
-    "🔌",
-    "Zużyty sprzęt elektryczny i elektroniczny"
-   ],
-   [
-    "💊",
-    "Przeterminowane leki i chemikalia"
-   ],
-   [
-    "🎨",
-    "Opakowania po farbach i lakierach"
-   ],
-   [
-    "🔋",
-    "Zużyte baterie i akumulatory"
-   ],
-   [
-    "🧱",
-    "Odpady budowlane (najwyżej 2 m³ na rok)"
-   ],
-   [
-    "🛞",
-    "Zużyte opony (najwyżej 4 sztuki na rok)"
-   ],
-   [
-    "🍂",
-    "Bioodpady"
-   ],
-   [
-    "🛋️",
-    "Meble i inne odpady wielkogabarytowe"
-   ],
-   [
-    "👕",
-    "Tekstylia (odzież, obuwie, pościel)"
-   ]
   ],
-  "nie_przyjmuje": [
-   [
-    "🗑️",
-    "Odpady nieposegregowane",
-    ""
-   ],
-   [
-    "🏚️",
-    "Materiały z azbestem i papa",
-    "Oddaj firmie, która zajmuje się odbiorem i utylizacją takich odpadów."
-   ],
-   [
-    "🚗",
-    "Części samochodowe",
-    "Oddaj do stacji demontażu pojazdów albo innego uprawnionego punktu."
-   ],
-   [
-    "💧",
-    "Odpady w nieszczelnych opakowaniach",
-    ""
-   ],
-   [
-    "🏢",
-    "Odpady z działalności gospodarczej",
-    "Przedsiębiorca sam organizuje odbiór i ma dokumenty przekazania."
-   ],
-   [
-    "🧪",
-    "Opakowania po nawozach i środkach ochrony roślin",
-    "Sklepy, które je sprzedają, często muszą przyjąć puste opakowania."
-   ]
+  "2027-01-18": [
+   "zmieszane",
+   "bio",
+   "plastik",
+   "papier",
+   "szklo",
+   "popiol"
   ],
-  "zasady": [
-   [
-    "♻️",
-    "Odpady muszą być posegregowane."
-   ],
-   [
-    "🛍️",
-    "Drobne odpady przywieź w workach, łatwiej je rozładować."
-   ],
-   [
-    "🚚",
-    "Transport zapewniasz sam i sam rozładowujesz odpady do właściwych kontenerów."
-   ]
-  ]
- },
- "zrodla": [
-  [
-   "Harmonogram Wilga 2026 (PDF)",
-   "https://prezero.com/pl/asset/download/35257/pz_media_file_file/HARMONOGRAM%2520WILGA%25202026%2520.pdf?version=2"
+  "2027-01-30": [
+   "pszok"
   ],
-  [
-   "Wszystkie harmonogramy PreZero",
-   "https://prezero.com/pl/uslugi/mieszkancy/harmonogramy"
+  "2027-02-15": [
+   "zmieszane",
+   "bio",
+   "plastik",
+   "papier",
+   "szklo",
+   "popiol"
+  ],
+  "2027-03-15": [
+   "zmieszane",
+   "bio",
+   "plastik",
+   "papier",
+   "szklo",
+   "popiol"
+  ],
+  "2027-03-20": [
+   "pszok"
+  ],
+  "2027-03-22": [
+   "tekstylia",
+   "gabaryty"
+  ],
+  "2027-04-05": [
+   "zmieszane",
+   "bio"
+  ],
+  "2027-04-19": [
+   "zmieszane",
+   "bio",
+   "plastik",
+   "papier",
+   "szklo"
+  ],
+  "2027-05-04": [
+   "zmieszane",
+   "bio"
+  ],
+  "2027-05-17": [
+   "zmieszane",
+   "bio",
+   "plastik",
+   "papier",
+   "szklo"
+  ],
+  "2027-05-29": [
+   "pszok"
+  ],
+  "2027-05-31": [
+   "zmieszane",
+   "bio"
+  ],
+  "2027-06-14": [
+   "zmieszane",
+   "bio",
+   "plastik",
+   "papier",
+   "szklo"
+  ],
+  "2027-06-28": [
+   "zmieszane",
+   "bio",
+   "tekstylia"
+  ],
+  "2027-07-12": [
+   "zmieszane",
+   "bio",
+   "plastik",
+   "papier",
+   "szklo"
+  ],
+  "2027-07-17": [
+   "pszok"
+  ],
+  "2027-07-26": [
+   "zmieszane",
+   "bio"
+  ],
+  "2027-08-09": [
+   "zmieszane",
+   "bio",
+   "plastik",
+   "papier",
+   "szklo"
+  ],
+  "2027-08-23": [
+   "zmieszane",
+   "bio"
+  ],
+  "2027-09-06": [
+   "zmieszane",
+   "bio",
+   "plastik",
+   "papier",
+   "szklo"
+  ],
+  "2027-09-18": [
+   "pszok"
+  ],
+  "2027-09-20": [
+   "zmieszane",
+   "bio"
+  ],
+  "2027-10-04": [
+   "zmieszane",
+   "bio",
+   "plastik",
+   "papier",
+   "szklo"
+  ],
+  "2027-10-18": [
+   "zmieszane",
+   "bio",
+   "tekstylia",
+   "gabaryty"
+  ],
+  "2027-10-29": [
+   "zmieszane",
+   "bio",
+   "plastik",
+   "papier",
+   "szklo"
+  ],
+  "2027-11-20": [
+   "pszok"
+  ],
+  "2027-11-29": [
+   "zmieszane",
+   "bio",
+   "plastik",
+   "papier",
+   "szklo",
+   "popiol"
+  ],
+  "2027-12-06": [
+   "tekstylia"
+  ],
+  "2027-12-27": [
+   "zmieszane",
+   "bio",
+   "plastik",
+   "papier",
+   "szklo",
+   "popiol"
   ]
- ]
+ }
 }
